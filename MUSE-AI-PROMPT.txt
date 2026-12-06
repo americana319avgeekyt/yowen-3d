@@ -1,0 +1,25 @@
+YOwen 3D website development instructions
+
+Treat the current GitHub repository as the source of truth. Inspect before editing. Preserve existing content and do not replace it with a generic template.
+
+Official decisions:
+- Development: Muse AI + ChatGPT.
+- Source control: GitHub.
+- Hosting: GitHub Pages ONLY.
+- Do not use Replit, Bolt, Cloudflare, Netlify, paid hosting, paid APIs, databases or server-side functions.
+- Mobile-first, especially iPhone Safari.
+- Keep it static and GitHub Pages compatible.
+- No payment processing.
+- Do not invent prices, stock, school approvals, fulfillment promises or product specifications.
+- The inquiry form may prepare an email to YOwen@muse.ai, but must not claim to submit or confirm an order automatically.
+- Keep existing product names and SKUs:
+  Y3D-001 Basic Keychain
+  Y3D-002 Custom Name Keychain
+  Y3D-013 Aircraft Keychain
+  Y3D-020 Christmas Ornament
+  Y3D-018 Custom Nameplate
+  Y3D-021 Marching Cymbal Flip-Folder Mount
+
+Brand: YOwen 3D. Visual direction: navy, white, gray and restrained gold; professional, friendly small 3D-printing business.
+
+First inspect the repository and confirm Pages compatibility. Do not make large redesigns without owner approval. For every change, summarize files changed and give a test checklist.
