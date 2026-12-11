@@ -2,7 +2,3 @@
 .pay-qr{text-align:center;margin:28px auto 0;max-width:260px}.pay-qr img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;display:block}.pay-qr p{color:var(--muted);font-size:13px;margin:10px 0 0}
 .color-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}.color-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}.color-card h3{color:var(--navy);margin:14px 18px 0}.color-card p{color:var(--muted);font-size:14px;margin:4px 18px 18px}.swatch{height:90px}.sw-red-gold{background:linear-gradient(135deg,#b02a20,#d4af37)}.sw-blue-green{background:linear-gradient(135deg,#1f6fb2,#1fa37a)}.sw-red-green{background:linear-gradient(135deg,#b02a20,#1e9e4a)}.sw-red-blue{background:linear-gradient(135deg,#b02a20,#1f4fb2)}@media(max-width:760px){.color-grid{grid-template-columns:1fr 1fr}}
 
-.sites-bar{background:var(--navy);color:#aeb9c4;padding:9px 6vw;display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:13px}
-.sites-bar a{color:#fff;text-decoration:none;font-weight:650}
-.sites-bar a:hover{text-decoration:underline}
-.sites-bar a.current{color:var(--gold);text-decoration:underline}
