@@ -315,35 +315,35 @@ refreshAuth();
 <script>
 function openAccount(){document.getElementById('accountOverlay').style.display='block'}
 function closeAccount(){document.getElementById('accountOverlay').style.display='none'}
-let cart=JSON.parse(localStorage.getItem('yowenCart')||'[]');
-function saveCart(){localStorage.setItem('yowenCart',JSON.stringify(cart));document.getElementById('cart-count').textContent=cart.reduce((a,i)=>a+i.qty,0)}
+let cartArr=JSON.parse(localStorage.getItem('yowenCart')||'[]');
+function saveCart(){localStorage.setItem('yowenCart',JSON.stringify(cartArr));document.getElementById('cart-count').textContent=cartArr.reduce((a,i)=>a+i.qty,0)}
 function openCart(){renderCart();document.getElementById('cartOverlay').style.display='block'}
 function closeCart(){document.getElementById('cartOverlay').style.display='none'}
 function renderCart(){const box=document.getElementById('cartItems');let total=0;
- if(!cart.length){box.innerHTML='<p>Your cart is empty.</p>'}
- else box.innerHTML=cart.map((i,x)=>{total+=i.price*i.qty;return '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:8px 0"><span><b>'+i.name+'</b><br>$'+i.price.toFixed(2)+' × '+i.qty+'</span><span><button onclick="chgQty('+x+',-1)">−</button> <button onclick="chgQty('+x+',1)">+</button> <button onclick="rmItem('+x+')">Remove</button></span></div>'}).join('');
+ if(!cartArr.length){box.innerHTML='<p>Your cartArr is empty.</p>'}
+ else box.innerHTML=cartArr.map((i,x)=>{total+=i.price*i.qty;return '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:8px 0"><span><b>'+i.name+'</b><br>$'+i.price.toFixed(2)+' × '+i.qty+'</span><span><button onclick="chgQty('+x+',-1)">−</button> <button onclick="chgQty('+x+',1)">+</button> <button onclick="rmItem('+x+')">Remove</button></span></div>'}).join('');
  document.getElementById('cartTotal').textContent='$'+total.toFixed(2);saveCart()}
-function chgQty(x,d){cart[x].qty+=d;if(cart[x].qty<1)cart.splice(x,1);renderCart()}
-function rmItem(x){cart.splice(x,1);renderCart()}
+function chgQty(x,d){cartArr[x].qty+=d;if(cartArr[x].qty<1)cartArr.splice(x,1);renderCart()}
+function rmItem(x){cartArr.splice(x,1);renderCart()}
 document.querySelectorAll('.choose').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();
  const card=b.closest('.product');const pd=card.querySelector('div[style*="font-size:22px"]');const priceText=pd.childNodes[1].textContent+'.'+pd.querySelectorAll('sup')[1].textContent;
  const name=b.dataset.product;const price=parseFloat(priceText);
- const found=cart.find(i=>i.name===name);if(found)found.qty++;else cart.push({name,price,qty:1});
+ const found=cartArr.find(i=>i.name===name);if(found)found.qty++;else cartArr.push({name,price,qty:1});
  saveCart();openCart();}));
 async function placeOrder(){const st=document.getElementById('coStatus');
  const name=document.getElementById('coName').value.trim(),email=document.getElementById('coEmail').value.trim();
- if(!cart.length){st.textContent='Your cart is empty.';return}
+ if(!cartArr.length){st.textContent='Your cartArr is empty.';return}
  if(!name||!email){st.textContent='Please add your name and email.';return}
- const total=cart.reduce((a,i)=>a+i.price*i.qty,0);
+ const total=cartArr.reduce((a,i)=>a+i.price*i.qty,0);
  const num=Math.floor(1000+Math.random()*9000);const id='Y3D-'+num;
  const code='Y3D'+Math.floor(100000+Math.random()*900000)+'K'+num;
- const items=cart.map(i=>i.name+' ×'+i.qty).join(', ');
+ const items=cartArr.map(i=>i.name+' ×'+i.qty).join(', ');
  const notes=document.getElementById('coNotes').value.trim();
  st.textContent='Placing order…';
  const {data:{user}}=await sb.auth.getUser();
- const {error}=await sb.from('orders').insert({id,customer_id:user?user.id:null,customer_name:name+' ('+email+')'+(notes?' — '+notes:''),item:items,color:document.getElementById('coColor').value,quantity:cart.reduce((a,i)=>a+i.qty,0),price:total,payment_status:'Unpaid',status:'Pending confirmation',tracking_code:code});
+ const {error}=await sb.from('orders').insert({id,customer_id:user?user.id:null,customer_name:name+' ('+email+')'+(notes?' — '+notes:''),item:items,color:document.getElementById('coColor').value,quantity:cartArr.reduce((a,i)=>a+i.qty,0),price:total,payment_status:'Unpaid',status:'Pending confirmation',tracking_code:code});
  if(error){st.textContent='Could not place order: '+error.message;return}
- cart=[];saveCart();renderCart();
+ cartArr=[];saveCart();renderCart();
  st.innerHTML='✅ Order <b>'+id+'</b> placed — <b>Pending confirmation</b>.<br>Tracking code: <b>'+code+'</b><br>Owen will confirm your order, then pay $'+total.toFixed(2)+' with Step ($americana319). Printing starts after payment is logged.';}
 saveCart();
 </script>
