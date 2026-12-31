@@ -213,7 +213,7 @@ footer{background:#232f3e;color:#fff;text-align:center;padding:28px 16px}footer 
 <p id="auth-status" role="status"></p></div>
 <div id="orders-box" hidden><p id="welcome"></p><div id="my-orders"></div>
 <button class="white" id="signout-btn" style="background:#fff;border:1px solid #888c8c;border-radius:999px;padding:11px 18px">Sign out</button></div>
-</section>
+</section></div>
 <section id="tracking" class="panel" style="margin-top:18px"><h2>Track your order</h2>
 <p>Enter your order ID and tracking code.</p>
 <div class="trackbox"><input id="track-id" placeholder="Order ID (Y3D-0004)"><input id="track-code" placeholder="Tracking code"><button class="yellow" id="track-btn">Track package</button></div>
@@ -230,6 +230,19 @@ footer{background:#232f3e;color:#fff;text-align:center;padding:28px 16px}footer 
 <p>Based in Northern Maine, YOwen 3D is the only dedicated custom 3D-printing business in the state north of Hermon. We focus on useful, fun, and personalized creations — printed to order in four dual-color silk PLA finishes and shipped anywhere in the United States.</p></section>
 <div class="panel" style="margin-top:18px"><section id="order" class="section muted"><div class="heading"><div><p class="eyebrow">LET'S MAKE SOMETHING</p><h2>Request an order</h2></div><p>This form prepares an email on your device. It does not submit to a server or automatically confirm an order. Prefer to call? Order hotline: 207-640-3229.</p></div><form id="order-form"><label>Your name<input name="name" required></label><label>Your email<input name="email" type="email" required></label><label>Product or project<input id="product" name="product" required></label><label>Quantity<input name="quantity" type="number" min="1" value="1" required></label><label>Color<select name="color" required><option value="" selected>Choose a color</option><option value="Red Gold">Red Gold — red-to-gold</option><option value="Blue Green">Blue Green — blue-to-green</option><option value="Red Green">Red Green — red-to-green</option><option value="Red Blue">Red Blue — red-to-blue</option></select></label><label class="wide">Other details<textarea name="details" rows="4"></textarea></label><button class="button" type="submit">Prepare email request</button><p class="note wide">This opens your email app with a prefilled inquiry to YOwen@muse.ai. No order is placed until details and pricing are confirmed.</p><p id="status" class="wide" role="status"></p></form></section></div>
 </div></main>
+
+<div id="cartOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;overflow:auto"><div style="background:#fff;margin:30px auto;max-width:560px;border-radius:8px;padding:18px;position:relative">
+<button onclick="closeCart()" style="position:absolute;right:12px;top:10px;background:none;border:0;font-size:22px;cursor:pointer">×</button>
+<h2>Shopping Cart</h2><div id="cartItems"></div>
+<p style="font-size:18px">Subtotal: <b id="cartTotal">$0.00</b></p>
+<h3>Checkout</h3>
+<p style="font-size:13px;color:#555">Place your order request. Owen confirms it, then you pay with Step ($americana319). Printing starts after payment is logged.</p>
+<input id="coName" placeholder="Your name" style="width:100%;padding:10px;margin:5px 0;border:1px solid #888;border-radius:6px">
+<input id="coEmail" placeholder="Email" style="width:100%;padding:10px;margin:5px 0;border:1px solid #888;border-radius:6px">
+<select id="coColor" style="width:100%;padding:10px;margin:5px 0;border:1px solid #888;border-radius:6px"><option>Blue Green</option><option>Red Green</option><option>Red Blue</option><option>Red Gold</option></select>
+<textarea id="coNotes" placeholder="Details (names, text, sizes…)" style="width:100%;padding:10px;margin:5px 0;border:1px solid #888;border-radius:6px"></textarea>
+<button onclick="placeOrder()" style="background:#ffd814;border:0;border-radius:20px;padding:12px 26px;cursor:pointer;width:100%">Place order request</button>
+<p id="coStatus" style="font-size:14px"></p></div></div>
 <footer><b>YOwen 3D</b><p>Made to order. Made for you.</p><p>Order hotline: <a href="tel:+12076403229">207-640-3229</a> · YOwen@muse.ai</p><p>© <span id="year"></span> YOwen 3D. All rights reserved.</p></footer>
 <script>
 const orders={
@@ -301,5 +314,41 @@ document.querySelector('#signin-btn').addEventListener('click',async()=>{
 });
 document.querySelector('#signout-btn').addEventListener('click',async()=>{await sb.auth.signOut();refreshAuth();});
 refreshAuth();
+</script>
+
+<script>
+function openAccount(){document.getElementById('accountOverlay').style.display='block'}
+function closeAccount(){document.getElementById('accountOverlay').style.display='none'}
+let cart=JSON.parse(localStorage.getItem('yowenCart')||'[]');
+function saveCart(){localStorage.setItem('yowenCart',JSON.stringify(cart));document.getElementById('cartCount').textContent=cart.reduce((a,i)=>a+i.qty,0)}
+function openCart(){renderCart();document.getElementById('cartOverlay').style.display='block'}
+function closeCart(){document.getElementById('cartOverlay').style.display='none'}
+function renderCart(){const box=document.getElementById('cartItems');let total=0;
+ if(!cart.length){box.innerHTML='<p>Your cart is empty.</p>'}
+ else box.innerHTML=cart.map((i,x)=>{total+=i.price*i.qty;return '<div style="display:flex;justify-content:space-between;border-bottom:1px solid #ddd;padding:8px 0"><span><b>'+i.name+'</b><br>$'+i.price.toFixed(2)+' × '+i.qty+'</span><span><button onclick="chgQty('+x+',-1)">−</button> <button onclick="chgQty('+x+',1)">+</button> <button onclick="rmItem('+x+')">Remove</button></span></div>'}).join('');
+ document.getElementById('cartTotal').textContent='$'+total.toFixed(2);saveCart()}
+function chgQty(x,d){cart[x].qty+=d;if(cart[x].qty<1)cart.splice(x,1);renderCart()}
+function rmItem(x){cart.splice(x,1);renderCart()}
+document.querySelectorAll('.choose').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();
+ const card=b.closest('.product');const priceText=card.querySelector('div[style*="font-size:22px"]').textContent.replace(/[^0-9.]/g,'');
+ const name=b.dataset.product;const price=parseFloat(priceText);
+ const found=cart.find(i=>i.name===name);if(found)found.qty++;else cart.push({name,price,qty:1});
+ saveCart();openCart();}));
+async function placeOrder(){const st=document.getElementById('coStatus');
+ const name=document.getElementById('coName').value.trim(),email=document.getElementById('coEmail').value.trim();
+ if(!cart.length){st.textContent='Your cart is empty.';return}
+ if(!name||!email){st.textContent='Please add your name and email.';return}
+ const total=cart.reduce((a,i)=>a+i.price*i.qty,0);
+ const num=Math.floor(1000+Math.random()*9000);const id='Y3D-'+num;
+ const code='Y3D'+Math.floor(100000+Math.random()*900000)+'K'+num;
+ const items=cart.map(i=>i.name+' ×'+i.qty).join(', ');
+ const notes=document.getElementById('coNotes').value.trim();
+ st.textContent='Placing order…';
+ const {data:{user}}=await sb.auth.getUser();
+ const {error}=await sb.from('orders').insert({id,customer_id:user?user.id:null,customer_name:name+' ('+email+')'+(notes?' — '+notes:''),item:items,color:document.getElementById('coColor').value,quantity:cart.reduce((a,i)=>a+i.qty,0),price:total,payment_status:'Unpaid',status:'Pending confirmation',tracking_code:code});
+ if(error){st.textContent='Could not place order: '+error.message;return}
+ cart=[];saveCart();renderCart();
+ st.innerHTML='✅ Order <b>'+id+'</b> placed — <b>Pending confirmation</b>.<br>Tracking code: <b>'+code+'</b><br>Owen will confirm your order, then pay $'+total.toFixed(2)+' with Step ($americana319). Printing starts after payment is logged.';}
+saveCart();
 </script>
 </body></html>
