@@ -45,17 +45,17 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:flex;flex
 input,select,textarea{padding:11px;border:1px solid #888c8c;border-radius:6px;font-size:16px}.wide{grid-column:1/-1}
 .pay-qr img{width:220px;max-width:100%}
 footer{background:#232f3e;color:#fff;text-align:center;padding:28px 16px}footer a{color:#fff}
-@media(max-width:760px){.deliver,.account,.orders{display:none}form{grid-template-columns:1fr}.topbar{gap:8px}}
+@media(max-width:760px){.deliver,.orders{display:none}.account{font-size:11px;white-space:nowrap}form{grid-template-columns:1fr}.topbar{gap:8px}}
 </style></head><body>
 <header class="topbar">
 <a class="logo" href="#home">YOwen<span>3D</span></a>
 <div class="deliver">Deliver to<b>Madawaska, Maine</b></div>
 <div class="search"><input id="search" placeholder="Search YOwen 3D" aria-label="Search products"><button aria-label="Search">⌕</button></div>
-<a class="account" href="#account">Hello, sign in<b>Account &amp; Lists</b></a>
+<a class="account" href="#" onclick="openAccount();return false">Hello, sign in<b>Account &amp; Lists</b></a>
 <a class="orders" href="#tracking">Returns<b>&amp; Orders</b></a>
-<a class="cart" href="#order" aria-label="Request cart">🛒<em id="cart-count">0</em></a>
+<a class="cart" href="#" onclick="openCart();return false" aria-label="Cart">🛒<em id="cart-count">0</em></a>
 </header>
-<nav class="subnav"><b>☰ All</b><a href="#products">Today's Catalog</a><a href="#colors">Filament Colors</a><a href="#tracking">Track Your Order</a><a href="#how">How Ordering Works</a><a href="#about">About YOwen 3D</a><a href="tel:+12076403229">Hotline: 207-640-3229</a></nav>
+<nav class="subnav"><b>☰ All</b><a href="#products">Today's Catalog</a><a href="#colors">Filament Colors</a><a href="#" onclick="openAccount();return false">Sign in</a><a href="#" onclick="openCart();return false">Cart</a><a href="#tracking">Track Your Order</a><a href="#how">How Ordering Works</a><a href="#about">About YOwen 3D</a><a href="tel:+12076403229">Hotline: 207-640-3229</a></nav>
 <main id="home">
 <section class="hero"><h1>Small ideas. <span>Made real.</span></h1>
 <p>Custom 3D-printed creations made to order in Northern Maine, in four dual-color silk PLA finishes.</p></section>
@@ -270,10 +270,6 @@ document.querySelector('#search').addEventListener('input',e=>{
  document.querySelectorAll('[data-category]').forEach(c=>c.hidden=!c.dataset.name.toLowerCase().includes(q));
  if(q)document.querySelector('#products').scrollIntoView({behavior:'smooth'});
 });
-document.querySelectorAll('.choose').forEach(b=>b.addEventListener('click',()=>{
- document.querySelector('#product').value=b.dataset.product;cart++;document.querySelector('#cart-count').textContent=cart;
- document.querySelector('#order').scrollIntoView({behavior:'smooth'});
-}));
 document.querySelector('#year').textContent=new Date().getFullYear();
 document.querySelector('#order-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);
  const subject=`YOwen 3D inquiry: ${f.get('product')}`;
@@ -320,7 +316,7 @@ refreshAuth();
 function openAccount(){document.getElementById('accountOverlay').style.display='block'}
 function closeAccount(){document.getElementById('accountOverlay').style.display='none'}
 let cart=JSON.parse(localStorage.getItem('yowenCart')||'[]');
-function saveCart(){localStorage.setItem('yowenCart',JSON.stringify(cart));document.getElementById('cartCount').textContent=cart.reduce((a,i)=>a+i.qty,0)}
+function saveCart(){localStorage.setItem('yowenCart',JSON.stringify(cart));document.getElementById('cart-count').textContent=cart.reduce((a,i)=>a+i.qty,0)}
 function openCart(){renderCart();document.getElementById('cartOverlay').style.display='block'}
 function closeCart(){document.getElementById('cartOverlay').style.display='none'}
 function renderCart(){const box=document.getElementById('cartItems');let total=0;
