@@ -1,50 +1,260 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="YOwen 3D — custom 3D-printed creations, made to order."><meta name="theme-color" content="#14243a"><title>YOwen 3D | Made to Order</title><link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="styles.css"></head>
-<body>
-<header class="header"><a class="brand" href="#home"><b class="mark">Y3D</b><span><strong>YOwen 3D</strong><small>Made to order. Made for you.</small></span></a><button id="menu" aria-expanded="false">Menu</button><nav id="nav"><a href="#products">Products</a><a href="#colors">Colors</a><a href="#how">How it works</a><a href="#about">About</a><a class="nav-cta" href="#order">Request an order</a></nav></header>
-<main>
-<section id="home" class="hero"><div><p class="eyebrow">CUSTOM 3D PRINTING</p><h1>Small ideas.<br><em>Made real.</em></h1><p class="intro">Discover practical, personalized 3D-printed items made to order in four dual-color silk PLA finishes: Red Gold, Blue Green, Red Green, and Red Blue. Choose a design, tell us what you have in mind, and request a quote.</p><a class="button" href="#products">Explore products</a> <a class="button outline" href="#how">How ordering works</a><p class="note">Every request is reviewed before production. Custom projects are subject to design and print feasibility.</p></div><div class="hero-art"><img src="images/logo.jpg" alt="YOwen 3D — Custom 3D Printing logo"><p>YOwen 3D<br><small>DESIGNED WITH PURPOSE</small></p></div></section>
-<section class="strip"><div><b>Made to order</b><span>Less unnecessary inventory</span></div><div><b>Personalized options</b><span>Names, colors and ideas</span></div><div><b>Quote first</b><span>Confirm details before printing</span></div></section>
-<section id="products" class="section"><div class="heading"><div><p class="eyebrow">THE CATALOG</p><h2>Explore the collection</h2></div><p>Browse these starting points, or send a custom request.</p></div><div class="filters"><button class="active" data-filter="all">All products</button><button data-filter="accessories">Accessories</button><button data-filter="personalized">Personalized</button><button data-filter="specialty">Specialty</button><button data-filter="home">Home</button><button data-filter="educational">Educational</button><button data-filter="aviation">Aviation</button></div>
-<div class="grid">
-<article data-category="accessories"><div class="product-art"><img src="images/y3d-001-basic-keychain.jpg" alt="Basic Keychain — representative photo"></div><div class="card"><small>Y3D-001</small><h3>Basic Keychain</h3><p>A simple, lightweight keychain in a selected available color.</p><button class="choose" data-product="Basic Keychain">Request this item ↗</button></div></article>
-<article data-category="personalized"><div class="product-art"><img src="images/y3d-002-custom-name-keychain.jpg" alt="Custom Name Keychain — representative photo"></div><div class="card"><small>Y3D-002</small><h3>Custom Name Keychain</h3><p>A personalized keychain with a name or short text.</p><button class="choose" data-product="Custom Name Keychain">Request this item ↗</button></div></article>
-<article data-category="accessories"><div class="product-art"><img src="images/y3d-003-mini-heart.jpg" alt="Mini Heart — representative photo"></div><div class="card"><small>Y3D-003</small><h3>Mini Heart</h3><p>A pocket-sized heart keepsake; optional keyring hole.</p><button class="choose" data-product="Mini Heart">Request this item ↗</button></div></article>
-<article data-category="accessories"><div class="product-art"><img src="images/y3d-013-aircraft-keychain.jpg" alt="Aircraft Keychain — representative photo"></div><div class="card"><small>Y3D-013</small><h3>Aircraft Keychain</h3><p>An aviation-inspired keychain for plane enthusiasts.</p><button class="choose" data-product="Aircraft Keychain">Request this item ↗</button></div></article>
-<article data-category="specialty"><div class="product-art"><img src="images/y3d-020-christmas-ornament.jpg" alt="Christmas Ornament — representative photo"></div><div class="card"><small>Y3D-020</small><h3>Christmas Ornament</h3><p>A decorative ornament, with personalization options to discuss.</p><button class="choose" data-product="Christmas Ornament">Request this item ↗</button></div></article>
-<article data-category="personalized"><div class="product-art"><img src="images/y3d-018-custom-nameplate.jpg" alt="Custom Nameplate — representative photo"></div><div class="card"><small>Y3D-018</small><h3>Custom Nameplate</h3><p>A nameplate made to your requested text and dimensions, subject to review.</p><button class="choose" data-product="Custom Nameplate">Request this item ↗</button></div></article>
-<article data-category="specialty"><div class="product-art"><img src="images/y3d-021-cymbal-flip-folder-mount.jpg" alt="Cymbal Flip-Folder Mount — representative photo"></div><div class="card"><small>Y3D-021</small><h3>Marching Cymbal Flip-Folder Mount</h3><p>A specialty marching-band accessory. Fit and compatibility must be confirmed.</p><button class="choose" data-product="Marching Cymbal Flip-Folder Mount">Request this item ↗</button></div></article>
-
-<article data-category="educational"><div class="product-art"><img src="images/y3d-022-asthmatic-lung.jpg" alt="Asthmatic Lung Educational Model — representative photo"></div><div class="card"><small>Y3D-022</small><h3>Asthmatic Lung Educational Model</h3><p>A teaching model for doctors and clinics, showing normal vs asthmatic airway — tightened muscle, swollen wall, excess mucus. Educational model only.</p><button class="choose" data-product="Asthmatic Lung Educational Model">Request this item ↗</button></div></article>
-<article data-category="aviation"><div class="product-art"><img src="images/y3d-023-desktop-a319.jpg" alt="Desktop A319 Aircraft Model — representative photo"></div><div class="card"><small>Y3D-023</small><h3>Desktop A319 Aircraft Model</h3><p>A desktop model of an Airbus A319, printed to order.</p><button class="choose" data-product="Desktop A319 Aircraft Model">Request this item ↗</button></div></article>
-<article data-category="personalized"><div class="product-art"><img src="images/y3d-024-custom-pet-tag.jpg" alt="Custom Pet Tag — representative photo"></div><div class="card"><small>Y3D-024</small><h3>Custom Pet Tag</h3><p>A personalized pet tag with a name and phone number.</p><button class="choose" data-product="Custom Pet Tag">Request this item ↗</button></div></article>
-<article data-category="home"><div class="product-art"><img src="images/y3d-025-mini-planter.jpg" alt="Mini Planter — representative photo"></div><div class="card"><small>Y3D-025</small><h3>Mini Planter</h3><p>A small planter for succulents and desk plants.</p><button class="choose" data-product="Mini Planter">Request this item ↗</button></div></article>
-<article data-category="home"><div class="product-art"><img src="images/y3d-026-coaster-set.jpg" alt="Coaster Set (2) — representative photo"></div><div class="card"><small>Y3D-026</small><h3>Coaster Set (2)</h3><p>A set of two drink coasters in your chosen color.</p><button class="choose" data-product="Coaster Set">Request this item ↗</button></div></article>
-<article data-category="accessories"><div class="product-art"><img src="images/y3d-027-luggage-tag.jpg" alt="Luggage Tag — representative photo"></div><div class="card"><small>Y3D-027</small><h3>Luggage Tag</h3><p>A sturdy luggage tag with your name or initials.</p><button class="choose" data-product="Luggage Tag">Request this item ↗</button></div></article>
-<article data-category="personalized"><div class="product-art"><img src="images/y3d-028-custom-bookmark.jpg" alt="Custom Bookmark — representative photo"></div><div class="card"><small>Y3D-028</small><h3>Custom Bookmark</h3><p>A personalized bookmark with a name or short text.</p><button class="choose" data-product="Custom Bookmark">Request this item ↗</button></div></article>
-<article data-category="home"><div class="product-art"><img src="images/y3d-029-phone-stand.jpg" alt="Phone Stand — representative photo"></div><div class="card"><small>Y3D-029</small><h3>Phone Stand</h3><p>A desktop phone stand.</p><button class="choose" data-product="Phone Stand">Request this item ↗</button></div></article>
-<article data-category="accessories"><div class="product-art"><img src="images/y3d-030-cable-clip-set.jpg" alt="Cable Clip Set (3) — representative photo"></div><div class="card"><small>Y3D-030</small><h3>Cable Clip Set (3)</h3><p>A set of three cable clips to keep cords tidy.</p><button class="choose" data-product="Cable Clip Set">Request this item ↗</button></div></article>
-<article data-category="home"><div class="product-art"><img src="images/y3d-031-desk-organizer-tray.jpg" alt="Desk Organizer Tray — representative photo"></div><div class="card"><small>Y3D-031</small><h3>Desk Organizer Tray</h3><p>A tray for pens, clips, and desk essentials.</p><button class="choose" data-product="Desk Organizer Tray">Request this item ↗</button></div></article>
-<article data-category="home"><div class="product-art"><img src="images/y3d-032-pen-holder.jpg" alt="Pen Holder — representative photo"></div><div class="card"><small>Y3D-032</small><h3>Pen Holder</h3><p>A desk pen holder in your chosen color.</p><button class="choose" data-product="Pen Holder">Request this item ↗</button></div></article>
-<article data-category="home"><div class="product-art"><img src="images/y3d-033-wall-key-holder.jpg" alt="Wall Key Holder — representative photo"></div><div class="card"><small>Y3D-033</small><h3>Wall Key Holder</h3><p>A wall-mounted holder for keys.</p><button class="choose" data-product="Wall Key Holder">Request this item ↗</button></div></article>
-<article data-category="home"><div class="product-art"><img src="images/y3d-034-custom-cookie-cutter.jpg" alt="Custom Cookie Cutter — representative photo"></div><div class="card"><small>Y3D-034</small><h3>Custom Cookie Cutter</h3><p>A cookie cutter in a shape you choose. Hand-wash only in cool water; use with plastic wrap or a food-safe barrier for repeated use.</p><button class="choose" data-product="Custom Cookie Cutter">Request this item ↗</button></div></article>
-<article data-category="home"><div class="product-art"><img src="images/y3d-035-garden-marker-set.jpg" alt="Garden Marker Set (3) — representative photo"></div><div class="card"><small>Y3D-035</small><h3>Garden Marker Set (3)</h3><p>A set of three plant markers for the garden.</p><button class="choose" data-product="Garden Marker Set">Request this item ↗</button></div></article>
-<article data-category="personalized"><div class="product-art"><img src="images/y3d-036-custom-stamp.jpg" alt="Custom Stamp — representative photo"></div><div class="card"><small>Y3D-036</small><h3>Custom Stamp</h3><p>A custom stamp with your name or short text.</p><button class="choose" data-product="Custom Stamp">Request this item ↗</button></div></article>
-<article data-category="home"><div class="product-art"><img src="images/y3d-037-soap-dish.jpg" alt="Soap Dish — representative photo"></div><div class="card"><small>Y3D-037</small><h3>Soap Dish</h3><p>A soap dish with drainage, for bathroom or kitchen.</p><button class="choose" data-product="Soap Dish">Request this item ↗</button></div></article>
-<article data-category="home"><div class="product-art"><img src="images/y3d-038-sunglasses-stand.jpg" alt="Sunglasses Stand — representative photo"></div><div class="card"><small>Y3D-038</small><h3>Sunglasses Stand</h3><p>A stand to hold sunglasses or glasses.</p><button class="choose" data-product="Sunglasses Stand">Request this item ↗</button></div></article>
-<article data-category="educational"><div class="product-art"><img src="images/y3d-039-anatomical-heart.jpg" alt="Anatomical Heart Model — representative photo"></div><div class="card"><small>Y3D-039</small><h3>Anatomical Heart Model</h3><p>A teaching model of the human heart, for doctors and classrooms. Educational model only.</p><button class="choose" data-product="Anatomical Heart Model">Request this item ↗</button></div></article>
-<article data-category="educational"><div class="product-art"><img src="images/y3d-040-tooth-model.jpg" alt="Tooth Model for Dentists — representative photo"></div><div class="card"><small>Y3D-040</small><h3>Tooth Model for Dentists</h3><p>A teaching model of a tooth, for dentists and classrooms. Educational model only.</p><button class="choose" data-product="Tooth Model for Dentists">Request this item ↗</button></div></article>
-<article data-category="specialty"><div class="product-art"><img src="images/y3d-041-mini-chess-set.jpg" alt="Mini Chess Set (Pieces) — representative photo"></div><div class="card"><small>Y3D-041</small><h3>Mini Chess Set (Pieces)</h3><p>A set of 3D-printed chess pieces. Board not included.</p><button class="choose" data-product="Mini Chess Set">Request this item ↗</button></div></article>
-</div><p class="note">Photos show representative examples of each item’s shape — your order is printed fresh to order in one of our four dual-color silk PLA colors: Red Gold, Blue Green, Red Green, or Red Blue. Catalog examples are subject to availability, material, size, print-time and design review. Prices are confirmed individually before an order is accepted.</p></section>
-<section id="colors" class="section"><div class="heading"><div><p class="eyebrow">FILAMENT COLORS</p><h2>Four dual-color silk PLA finishes</h2></div><p>Pick one color when you request an order. Each is a dual-color silk PLA filament, so the effect shifts between its two colors depending on the angle and the print.</p></div>
-<div class="color-grid">
-<div class="color-card"><div class="swatch sw-red-gold" aria-label="Red Gold swatch"></div><h3>Red Gold</h3><p>Red-to-gold color effect.</p></div>
-<div class="color-card"><div class="swatch sw-blue-green" aria-label="Blue Green swatch"></div><h3>Blue Green</h3><p>Blue-to-green color effect.</p></div>
-<div class="color-card"><div class="swatch sw-red-green" aria-label="Red Green swatch"></div><h3>Red Green</h3><p>Red-to-green color effect.</p></div>
-<div class="color-card"><div class="swatch sw-red-blue" aria-label="Red Blue swatch"></div><h3>Red Blue</h3><p>Red-to-blue color effect.</p></div>
-</div>
-<p class="note">Exact shades vary with print angle, size, and lighting, and product photos show representative examples of shape, not the exact finished color. Color availability is subject to review for each product — if you are unsure, ask in your order request. These four colors are the current lineup.</p></section>
-<section id="how" class="section muted"><p class="eyebrow">SIMPLE PROCESS</p><h2>How ordering works</h2><div class="steps"><div><b>01</b><h3>Choose an idea</h3><p>Select a catalog item or describe a custom project.</p></div><div><b>02</b><h3>Request a quote</h3><p>Share details, your chosen color from the four dual-color silk PLA options, and quantity. We'll review feasibility and pricing.</p></div><div><b>03</b><h3>Confirm the order</h3><p>Production begins only after the design, price, and shipping details are agreed upon.</p><p>Payment: Step (<a href="https://step.com/$/americana319">$americana319</a>) or check payable to Owen Cyr / YOwen 3D (cash is accepted for local school orders only). Prices include the item price plus filament and machine-time fees. Payment must be in our account in full before printing begins.</p><p>Shipping &amp; Fulfillment: We ship across the U.S. only (no international shipping; shipping costs are confirmed in your quote). In-person pickup is reserved exclusively for local school orders. Fulfillment for current pre-orders begins January 4, 2027.</p></div></div><p class="note">Order hotline: 207-640-3229. Payment must be in our account in full before printing.</p><div class="pay-qr"><a href="https://step.com/$/americana319"><img src="images/step-qr.png" alt="YOwen 3D Step QR code — scan to pay $americana319"></a><p>Scan to pay with Step — <a href="https://step.com/$/americana319">$americana319</a></p></div></section>
-<section id="about" class="about"><div><p class="eyebrow">ABOUT YOwen 3D</p><h2>Creative printing, thoughtfully made in Northern Maine.</h2><p>Based in Northern Maine, YOwen 3D is the only dedicated custom 3D-printing business in the state north of Hermon. We focus on useful, fun, and personalized creations — printed to order in four dual-color silk PLA finishes (Red Gold, Blue Green, Red Green, and Red Blue) and shipped anywhere in the United States.</p><a class="button gold" href="#order">Tell us your idea</a></div></section>
-<section id="order" class="section muted"><div class="heading"><div><p class="eyebrow">LET'S MAKE SOMETHING</p><h2>Request an order</h2></div><p>This form prepares an email on your device. It does not submit to a server or automatically confirm an order. Prefer to call? Order hotline: 207-640-3229.</p></div><form id="order-form"><label>Your name<input name="name" required></label><label>Your email<input name="email" type="email" required></label><label>Product or project<input id="product" name="product" required></label><label>Quantity<input name="quantity" type="number" min="1" value="1" required></label><label>Color<select name="color" required><option value="" selected>Choose a color</option><option value="Red Gold">Red Gold — red-to-gold</option><option value="Blue Green">Blue Green — blue-to-green</option><option value="Red Green">Red Green — red-to-green</option><option value="Red Blue">Red Blue — red-to-blue</option></select></label><label class="wide">Other details<textarea name="details" rows="4"></textarea></label><button class="button" type="submit">Prepare email request</button><p class="note wide">This opens your email app with a prefilled inquiry to YOwen@muse.ai. No order is placed until details and pricing are confirmed.</p><p id="status" class="wide" role="status"></p></form></section>
-</main><footer><div class="brand"><b class="mark">Y3D</b><span><strong>YOwen 3D</strong><small>Made to order. Made for you.</small></span></div><p>Custom 3D-printed creations. Order hotline: 207-640-3229 · YOwen@muse.ai</p><p>© <span id="year"></span> YOwen 3D. All rights reserved.</p></footer><script src="script.js"></script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="YOwen 3D — custom 3D-printed creations, made to order in Northern Maine.">
+<meta name="theme-color" content="#131921"><title>YOwen 3D | Made to Order</title><link rel="icon" href="assets/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#e3e6e6;color:#0f1111}
+a{color:#007185;text-decoration:none}a:hover{color:#c7511f;text-decoration:underline}
+.topbar{background:#131921;color:#fff;display:flex;align-items:center;gap:14px;padding:10px 16px;position:sticky;top:0;z-index:10}
+.logo{color:#fff;font-size:24px;font-weight:800;white-space:nowrap}.logo span{color:#ff9900}
+.deliver{font-size:12px;white-space:nowrap}.deliver b{display:block;font-size:14px}
+.search{flex:1;display:flex;background:#fff;border-radius:6px;overflow:hidden;min-width:120px}
+.search input{flex:1;border:0;padding:12px;font-size:16px;outline:none}
+.search button{background:#febd69;border:0;width:52px;font-size:20px;cursor:pointer}
+.account,.orders,.cart{color:#fff;font-size:12px;white-space:nowrap}.account b,.orders b{display:block;font-size:14px}
+.cart{font-size:26px;position:relative}.cart em{position:absolute;top:-4px;left:18px;color:#f08804;font-style:normal;font-weight:800;font-size:16px}
+.subnav{background:#232f3e;color:#fff;display:flex;gap:18px;padding:9px 16px;overflow:auto;white-space:nowrap;font-size:14px}
+.subnav a{color:#fff}
+.hero{background:linear-gradient(180deg,#bfe3ec,#e3e6e6);padding:34px 20px 90px;text-align:center}
+.hero h1{font-size:clamp(34px,7vw,64px);margin:0}.hero h1 span{color:#e77600}
+.hero p{font-size:18px;max-width:760px;margin:14px auto}
+.dealrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1400px;margin:-70px auto 18px;padding:0 16px}
+.deal,.panel{background:#fff;padding:18px;border-radius:4px;box-shadow:0 1px 4px #0002}
+.deal h2,.panel h2{margin-top:0;font-size:22px}.deal img{width:100%;height:180px;object-fit:cover;border-radius:4px}
+.wrap{max-width:1400px;margin:auto;padding:0 16px 24px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filters button{border:1px solid #d5d9d9;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer}
+.filters button.active{background:#131921;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 1px 4px #0002;display:flex;flex-direction:column}
+.card img{width:100%;height:210px;object-fit:cover;background:#f7f7f7}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card small{color:#565959}.card h3{margin:0;font-size:18px}.card p{margin:0;color:#333;flex:1}
+.badge{color:#067d62;font-weight:700}
+.choose,.yellow{background:#ffd814;border:1px solid #fcd200;border-radius:999px;padding:10px 16px;cursor:pointer;font-weight:600}
+.choose:hover,.yellow:hover{background:#f7ca00}
+.colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.swatch{height:90px;border-radius:6px}.rg{background:linear-gradient(135deg,#c40000,#ffb300)}.bg{background:linear-gradient(135deg,#0077b6,#00c853)}.rgr{background:linear-gradient(135deg,#c40000,#00a651)}.rb{background:linear-gradient(135deg,#c40000,#2456ff)}
+.trackbox{display:flex;gap:9px;flex-wrap:wrap}.trackbox input{flex:1;min-width:160px;padding:12px;border:1px solid #888c8c;border-radius:6px;font-size:16px}
+#track-result{margin-top:16px}
+.progress{display:flex;margin:22px 0 8px}.pt{width:25%;text-align:center;position:relative;font-size:13px}
+.pt:before{content:'';position:absolute;top:13px;left:-50%;width:100%;height:5px;background:#d5d9d9}.pt:first-child:before{display:none}
+.pt.done:before{background:#1a8fe0}.dot{width:30px;height:30px;border-radius:50%;border:3px solid #8a8f8f;background:#fff;margin:0 auto 7px;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900}
+.done .dot{background:#1a8fe0;border-color:#1a8fe0}.now{font-weight:800}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+input,select,textarea{padding:11px;border:1px solid #888c8c;border-radius:6px;font-size:16px}.wide{grid-column:1/-1}
+.pay-qr img{width:220px;max-width:100%}
+footer{background:#232f3e;color:#fff;text-align:center;padding:28px 16px}footer a{color:#fff}
+@media(max-width:760px){.deliver,.account,.orders{display:none}form{grid-template-columns:1fr}.topbar{gap:8px}}
+</style></head><body>
+<header class="topbar">
+<a class="logo" href="#home">YOwen<span>3D</span></a>
+<div class="deliver">Deliver to<b>Madawaska, Maine</b></div>
+<div class="search"><input id="search" placeholder="Search YOwen 3D" aria-label="Search products"><button aria-label="Search">⌕</button></div>
+<a class="account" href="#order">Hello, customer<b>Request an order</b></a>
+<a class="orders" href="#tracking">Returns<b>&amp; Orders</b></a>
+<a class="cart" href="#order" aria-label="Request cart">🛒<em id="cart-count">0</em></a>
+</header>
+<nav class="subnav"><b>☰ All</b><a href="#products">Today's Catalog</a><a href="#colors">Filament Colors</a><a href="#tracking">Track Your Order</a><a href="#how">How Ordering Works</a><a href="#about">About YOwen 3D</a><a href="tel:+12076403229">Hotline: 207-640-3229</a></nav>
+<main id="home">
+<section class="hero"><h1>Small ideas. <span>Made real.</span></h1>
+<p>Custom 3D-printed creations made to order in Northern Maine, in four dual-color silk PLA finishes.</p></section>
+<section class="dealrow">
+<div class="deal"><h2>Made to order</h2><img src="images/y3d-038-sunglasses-stand.jpg" alt="Sunglasses Stand"><p>Personalized prints, checked for quality before pickup or delivery.</p><a href="#products">Shop the catalog</a></div>
+<div class="deal"><h2>Track your order</h2><p style="font-size:52px;margin:18px">📦</p><p>Amazon-style tracking from Ordered to Picked up.</p><a href="#tracking">Track an order</a></div>
+<div class="deal"><h2>Pay with Step</h2><p style="font-size:52px;margin:18px">💵</p><p>Scan the Step QR or pay <b>$americana319</b> after your order is confirmed.</p><a href="#how">Payment details</a></div>
+<div class="deal"><h2>Custom ideas</h2><img src="images/logo.jpg" alt="YOwen 3D logo"><p>Don't see it? Describe your idea and we'll review it.</p><a href="#order">Request a custom print</a></div>
+</section>
+<div class="wrap">
+<section id="products" class="panel"><h2>Explore the collection</h2>
+<div class="filters"><button class="active" data-filter="all">All products</button><button data-filter="accessories">Accessories</button><button data-filter="personalized">Personalized</button><button data-filter="specialty">Specialty</button><button data-filter="home">Home</button><button data-filter="educational">Educational</button><button data-filter="aviation">Aviation</button></div>
+<div class="grid"><article class="card" data-category="accessories" data-name="Basic Keychain">
+<img src="images/y3d-001-basic-keychain.jpg" alt="Basic Keychain — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-001 · Accessories</small><h3>Basic Keychain</h3><p>A simple, lightweight keychain in a selected available color.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Basic Keychain">Request this item</button></div></article><article class="card" data-category="personalized" data-name="Custom Name Keychain">
+<img src="images/y3d-002-custom-name-keychain.jpg" alt="Custom Name Keychain — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-002 · Personalized</small><h3>Custom Name Keychain</h3><p>A personalized keychain with a name or short text.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Custom Name Keychain">Request this item</button></div></article><article class="card" data-category="accessories" data-name="Mini Heart">
+<img src="images/y3d-003-mini-heart.jpg" alt="Mini Heart — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-003 · Accessories</small><h3>Mini Heart</h3><p>A pocket-sized heart keepsake; optional keyring hole.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Mini Heart">Request this item</button></div></article><article class="card" data-category="accessories" data-name="Aircraft Keychain">
+<img src="images/y3d-013-aircraft-keychain.jpg" alt="Aircraft Keychain — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-013 · Accessories</small><h3>Aircraft Keychain</h3><p>An aviation-inspired keychain for plane enthusiasts.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Aircraft Keychain">Request this item</button></div></article><article class="card" data-category="specialty" data-name="Christmas Ornament">
+<img src="images/y3d-020-christmas-ornament.jpg" alt="Christmas Ornament — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-020 · Specialty</small><h3>Christmas Ornament</h3><p>A decorative ornament, with personalization options to discuss.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Christmas Ornament">Request this item</button></div></article><article class="card" data-category="personalized" data-name="Custom Nameplate">
+<img src="images/y3d-018-custom-nameplate.jpg" alt="Custom Nameplate — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-018 · Personalized</small><h3>Custom Nameplate</h3><p>A nameplate made to your requested text and dimensions, subject to review.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Custom Nameplate">Request this item</button></div></article><article class="card" data-category="specialty" data-name="Marching Cymbal Flip-Folder Mount">
+<img src="images/y3d-021-cymbal-flip-folder-mount.jpg" alt="Cymbal Flip-Folder Mount — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-021 · Specialty</small><h3>Marching Cymbal Flip-Folder Mount</h3><p>A specialty marching-band accessory. Fit and compatibility must be confirmed.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Marching Cymbal Flip-Folder Mount">Request this item</button></div></article><article class="card" data-category="educational" data-name="Asthmatic Lung Educational Model">
+<img src="images/y3d-022-asthmatic-lung.jpg" alt="Asthmatic Lung Educational Model — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-022 · Educational</small><h3>Asthmatic Lung Educational Model</h3><p>A teaching model for doctors and clinics, showing normal vs asthmatic airway — tightened muscle, swollen wall, excess mucus. Educational model only.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Asthmatic Lung Educational Model">Request this item</button></div></article><article class="card" data-category="aviation" data-name="Desktop A319 Aircraft Model">
+<img src="images/y3d-023-desktop-a319.jpg" alt="Desktop A319 Aircraft Model — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-023 · Aviation</small><h3>Desktop A319 Aircraft Model</h3><p>A desktop model of an Airbus A319, printed to order.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Desktop A319 Aircraft Model">Request this item</button></div></article><article class="card" data-category="personalized" data-name="Custom Pet Tag">
+<img src="images/y3d-024-custom-pet-tag.jpg" alt="Custom Pet Tag — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-024 · Personalized</small><h3>Custom Pet Tag</h3><p>A personalized pet tag with a name and phone number.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Custom Pet Tag">Request this item</button></div></article><article class="card" data-category="home" data-name="Mini Planter">
+<img src="images/y3d-025-mini-planter.jpg" alt="Mini Planter — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-025 · Home</small><h3>Mini Planter</h3><p>A small planter for succulents and desk plants.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Mini Planter">Request this item</button></div></article><article class="card" data-category="home" data-name="Coaster Set (2)">
+<img src="images/y3d-026-coaster-set.jpg" alt="Coaster Set (2) — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-026 · Home</small><h3>Coaster Set (2)</h3><p>A set of two drink coasters in your chosen color.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Coaster Set (2)">Request this item</button></div></article><article class="card" data-category="accessories" data-name="Luggage Tag">
+<img src="images/y3d-027-luggage-tag.jpg" alt="Luggage Tag — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-027 · Accessories</small><h3>Luggage Tag</h3><p>A sturdy luggage tag with your name or initials.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Luggage Tag">Request this item</button></div></article><article class="card" data-category="personalized" data-name="Custom Bookmark">
+<img src="images/y3d-028-custom-bookmark.jpg" alt="Custom Bookmark — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-028 · Personalized</small><h3>Custom Bookmark</h3><p>A personalized bookmark with a name or short text.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Custom Bookmark">Request this item</button></div></article><article class="card" data-category="home" data-name="Phone Stand">
+<img src="images/y3d-029-phone-stand.jpg" alt="Phone Stand — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-029 · Home</small><h3>Phone Stand</h3><p>A desktop phone stand.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Phone Stand">Request this item</button></div></article><article class="card" data-category="accessories" data-name="Cable Clip Set (3)">
+<img src="images/y3d-030-cable-clip-set.jpg" alt="Cable Clip Set (3) — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-030 · Accessories</small><h3>Cable Clip Set (3)</h3><p>A set of three cable clips to keep cords tidy.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Cable Clip Set (3)">Request this item</button></div></article><article class="card" data-category="home" data-name="Desk Organizer Tray">
+<img src="images/y3d-031-desk-organizer-tray.jpg" alt="Desk Organizer Tray — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-031 · Home</small><h3>Desk Organizer Tray</h3><p>A tray for pens, clips, and desk essentials.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Desk Organizer Tray">Request this item</button></div></article><article class="card" data-category="home" data-name="Pen Holder">
+<img src="images/y3d-032-pen-holder.jpg" alt="Pen Holder — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-032 · Home</small><h3>Pen Holder</h3><p>A desk pen holder in your chosen color.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Pen Holder">Request this item</button></div></article><article class="card" data-category="home" data-name="Wall Key Holder">
+<img src="images/y3d-033-wall-key-holder.jpg" alt="Wall Key Holder — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-033 · Home</small><h3>Wall Key Holder</h3><p>A wall-mounted holder for keys.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Wall Key Holder">Request this item</button></div></article><article class="card" data-category="home" data-name="Custom Cookie Cutter">
+<img src="images/y3d-034-custom-cookie-cutter.jpg" alt="Custom Cookie Cutter — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-034 · Home</small><h3>Custom Cookie Cutter</h3><p>A cookie cutter in a shape you choose. Hand-wash only in cool water; use with plastic wrap or a food-safe barrier for repeated use.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Custom Cookie Cutter">Request this item</button></div></article><article class="card" data-category="home" data-name="Garden Marker Set (3)">
+<img src="images/y3d-035-garden-marker-set.jpg" alt="Garden Marker Set (3) — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-035 · Home</small><h3>Garden Marker Set (3)</h3><p>A set of three plant markers for the garden.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Garden Marker Set (3)">Request this item</button></div></article><article class="card" data-category="personalized" data-name="Custom Stamp">
+<img src="images/y3d-036-custom-stamp.jpg" alt="Custom Stamp — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-036 · Personalized</small><h3>Custom Stamp</h3><p>A custom stamp with your name or short text.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Custom Stamp">Request this item</button></div></article><article class="card" data-category="home" data-name="Soap Dish">
+<img src="images/y3d-037-soap-dish.jpg" alt="Soap Dish — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-037 · Home</small><h3>Soap Dish</h3><p>A soap dish with drainage, for bathroom or kitchen.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Soap Dish">Request this item</button></div></article><article class="card" data-category="home" data-name="Sunglasses Stand">
+<img src="images/y3d-038-sunglasses-stand.jpg" alt="Sunglasses Stand — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-038 · Home</small><h3>Sunglasses Stand</h3><p>A stand to hold sunglasses or glasses.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Sunglasses Stand">Request this item</button></div></article><article class="card" data-category="educational" data-name="Anatomical Heart Model">
+<img src="images/y3d-039-anatomical-heart.jpg" alt="Anatomical Heart Model — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-039 · Educational</small><h3>Anatomical Heart Model</h3><p>A teaching model of the human heart, for doctors and classrooms. Educational model only.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Anatomical Heart Model">Request this item</button></div></article><article class="card" data-category="educational" data-name="Tooth Model for Dentists">
+<img src="images/y3d-040-tooth-model.jpg" alt="Tooth Model for Dentists — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-040 · Educational</small><h3>Tooth Model for Dentists</h3><p>A teaching model of a tooth, for dentists and classrooms. Educational model only.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Tooth Model for Dentists">Request this item</button></div></article><article class="card" data-category="specialty" data-name="Mini Chess Set (Pieces)">
+<img src="images/y3d-041-mini-chess-set.jpg" alt="Mini Chess Set (Pieces) — representative photo" loading="lazy">
+<div class="card-body"><small>Y3D-041 · Specialty</small><h3>Mini Chess Set (Pieces)</h3><p>A set of 3D-printed chess pieces. Board not included.</p>
+<div class="sold">Sold by <a href="#about">YOwen 3D</a></div>
+<div class="badge">✓ Made to order</div>
+<button class="choose" data-product="Mini Chess Set (Pieces)">Request this item</button></div></article></div></section>
+<section id="tracking" class="panel" style="margin-top:18px"><h2>Track your order</h2>
+<p>Enter your order ID and tracking code.</p>
+<div class="trackbox"><input id="track-id" placeholder="Order ID (Y3D-0004)"><input id="track-code" placeholder="Tracking code"><button class="yellow" id="track-btn">Track package</button></div>
+<div id="track-result" role="status"></div></section>
+<section id="colors" class="panel" style="margin-top:18px"><h2>Four dual-color silk PLA finishes</h2>
+<div class="colors">
+<div><div class="swatch rg"></div><h3>Red Gold</h3><p>Red-to-gold color effect.</p></div>
+<div><div class="swatch bg"></div><h3>Blue Green</h3><p>Blue-to-green color effect.</p></div>
+<div><div class="swatch rgr"></div><h3>Red Green</h3><p>Red-to-green color effect.</p></div>
+<div><div class="swatch rb"></div><h3>Red Blue</h3><p>Red-to-blue color effect.</p></div>
+</div><p>Exact shades vary with print angle, size, and lighting. Product photos show representative examples of shape, not the exact finished color.</p></section>
+<div class="panel" style="margin-top:18px"><section id="how" class="section muted"><p class="eyebrow">SIMPLE PROCESS</p><h2>How ordering works</h2><div class="steps"><div><b>01</b><h3>Choose an idea</h3><p>Select a catalog item or describe a custom project.</p></div><div><b>02</b><h3>Request a quote</h3><p>Share details, your chosen color from the four dual-color silk PLA options, and quantity. We'll review feasibility and pricing.</p></div><div><b>03</b><h3>Confirm the order</h3><p>Production begins only after the design, price, and shipping details are agreed upon.</p><p>Payment: Step (<a href="https://step.com/$/americana319">$americana319</a>) or check payable to Owen Cyr / YOwen 3D (cash is accepted for local school orders only). Prices include the item price plus filament and machine-time fees. Payment must be in our account in full before printing begins.</p><p>Shipping &amp; Fulfillment: We ship across the U.S. only (no international shipping; shipping costs are confirmed in your quote). In-person pickup is reserved exclusively for local school orders. Fulfillment for current pre-orders begins January 4, 2027.</p></div></div><p class="note">Order hotline: 207-640-3229. Payment must be in our account in full before printing.</p><div class="pay-qr"><a href="https://step.com/$/americana319"><img src="images/step-qr.png" alt="YOwen 3D Step QR code — scan to pay $americana319"></a><p>Scan to pay with Step — <a href="https://step.com/$/americana319">$americana319</a></p></div></section></div>
+<section id="about" class="panel" style="margin-top:18px"><h2>About YOwen 3D</h2>
+<p>Based in Northern Maine, YOwen 3D is the only dedicated custom 3D-printing business in the state north of Hermon. We focus on useful, fun, and personalized creations — printed to order in four dual-color silk PLA finishes and shipped anywhere in the United States.</p></section>
+<div class="panel" style="margin-top:18px"><section id="order" class="section muted"><div class="heading"><div><p class="eyebrow">LET'S MAKE SOMETHING</p><h2>Request an order</h2></div><p>This form prepares an email on your device. It does not submit to a server or automatically confirm an order. Prefer to call? Order hotline: 207-640-3229.</p></div><form id="order-form"><label>Your name<input name="name" required></label><label>Your email<input name="email" type="email" required></label><label>Product or project<input id="product" name="product" required></label><label>Quantity<input name="quantity" type="number" min="1" value="1" required></label><label>Color<select name="color" required><option value="" selected>Choose a color</option><option value="Red Gold">Red Gold — red-to-gold</option><option value="Blue Green">Blue Green — blue-to-green</option><option value="Red Green">Red Green — red-to-green</option><option value="Red Blue">Red Blue — red-to-blue</option></select></label><label class="wide">Other details<textarea name="details" rows="4"></textarea></label><button class="button" type="submit">Prepare email request</button><p class="note wide">This opens your email app with a prefilled inquiry to YOwen@muse.ai. No order is placed until details and pricing are confirmed.</p><p id="status" class="wide" role="status"></p></form></section></div>
+</div></main>
+<footer><b>YOwen 3D</b><p>Made to order. Made for you.</p><p>Order hotline: <a href="tel:+12076403229">207-640-3229</a> · YOwen@muse.ai</p><p>© <span id="year"></span> YOwen 3D. All rights reserved.</p></footer>
+<script>
+const orders={
+"Y3D-0004":{code:"Y3D6403229K0004",status:"Ready for pickup",stage:2,item:"Sunglasses Stand — Face Profile",detail:"Blue Green dual-color silk PLA · Quantity 1",price:"$10.94",note:"Payment received. Call or text 207-640-3229 to arrange pickup."},
+"Y3D-0003":{code:"Y3D93220K0003",status:"Order received",stage:0,item:"Custom Nameplate + Basic Keychains",detail:"Fulfillment starting January 4, 2027",price:"$8.50",note:"Payment due before printing."}
+};
+const stages=["Ordered","Printing","Ready for pickup","Picked up"];
+document.querySelector('#track-btn').addEventListener('click',()=>{
+ const id=document.querySelector('#track-id').value.trim().toUpperCase();
+ const code=document.querySelector('#track-code').value.trim().toUpperCase();
+ const o=orders[id]; const box=document.querySelector('#track-result');
+ if(!o||o.code!==code){box.innerHTML='<b>We could not find that order.</b><p>Check the order ID and tracking code, or call 207-640-3229.</p>';return;}
+ box.innerHTML=`<h3 style="font-size:28px;margin:8px 0">${o.status}</h3><p>Order ${id} · ${o.note}</p>
+ <div class="progress">${stages.map((s,i)=>`<div class="pt ${i<=o.stage?'done':''} ${i===o.stage?'now':''}"><div class="dot">${i<=o.stage?'✓':''}</div>${s}</div>`).join('')}</div>
+ <p><b>${o.item}</b><br>Sold by YOwen 3D<br>${o.detail}<br><b>${o.price}</b></p>
+ <p><a href="#tracking">See all tracking updates</a></p>`;
+});
+let cart=0;
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.querySelectorAll('[data-category]').forEach(c=>c.hidden=b.dataset.filter!=='all'&&c.dataset.category!==b.dataset.filter);
+}));
+document.querySelector('#search').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase();
+ document.querySelectorAll('[data-category]').forEach(c=>c.hidden=!c.dataset.name.toLowerCase().includes(q));
+ if(q)document.querySelector('#products').scrollIntoView({behavior:'smooth'});
+});
+document.querySelectorAll('.choose').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelector('#product').value=b.dataset.product;cart++;document.querySelector('#cart-count').textContent=cart;
+ document.querySelector('#order').scrollIntoView({behavior:'smooth'});
+}));
+document.querySelector('#year').textContent=new Date().getFullYear();
+document.querySelector('#order-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);
+ const subject=`YOwen 3D inquiry: ${f.get('product')}`;
+ const body=`Name: ${f.get('name')}\nEmail: ${f.get('email')}\nProduct: ${f.get('product')}\nColor: ${f.get('color')}\nQuantity: ${f.get('quantity')}\nDetails: ${f.get('details')||'None'}\n\nInquiry only; no order is confirmed.`;
+ document.querySelector('#status').textContent='Opening your email app. Your order is not confirmed until reviewed.';
+ location.href=`mailto:YOwen@muse.ai?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;});
+</script></body></html>
