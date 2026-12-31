@@ -326,7 +326,7 @@ function renderCart(){const box=document.getElementById('cartItems');let total=0
 function chgQty(x,d){cartArr[x].qty+=d;if(cartArr[x].qty<1)cartArr.splice(x,1);renderCart()}
 function rmItem(x){cartArr.splice(x,1);renderCart()}
 document.querySelectorAll('.choose').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();
- const card=b.closest('.product');const pd=card.querySelector('div[style*="font-size:22px"]');const priceText=pd.childNodes[1].textContent+'.'+pd.querySelectorAll('sup')[1].textContent;
+ const card=b.closest('.card');const pd=card.querySelector('div[style*="font-size:22px"]');const priceText=pd.childNodes[1].textContent+'.'+pd.querySelectorAll('sup')[1].textContent;
  const name=b.dataset.product;const price=parseFloat(priceText);
  const found=cartArr.find(i=>i.name===name);if(found)found.qty++;else cartArr.push({name,price,qty:1});
  saveCart();openCart();}));
