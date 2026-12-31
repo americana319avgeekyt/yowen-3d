@@ -212,7 +212,7 @@ footer{background:#232f3e;color:#fff;text-align:center;padding:28px 16px}footer 
 <div class="pills" style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap"><button class="yellow" id="signup-btn">Create your YOwen 3D account</button><button class="white" id="signin-btn" style="background:#fff;border:1px solid #888c8c;border-radius:999px;padding:11px 18px">Sign in</button></div>
 <p id="auth-status" role="status"></p></div>
 <div id="orders-box" hidden><p id="welcome"></p><div id="my-orders"></div>
-<button class="white" id="signout-btn" style="background:#fff;border:1px solid #888c8c;border-radius:999px;padding:11px 18px">Sign out</button></div>
+<div style="margin:12px 0"><input id="new-password" type="password" placeholder="New password" style="padding:10px;border:1px solid #888;border-radius:6px"> <button id="change-password-btn" style="background:#ffd814;border:0;border-radius:16px;padding:10px 16px;cursor:pointer">Change password</button> <span id="pw-status"></span></div><button class="white" id="signout-btn" style="background:#fff;border:1px solid #888c8c;border-radius:999px;padding:11px 18px">Sign out</button></div>
 </section></div>
 <section id="tracking" class="panel" style="margin-top:18px"><h2>Track your order</h2>
 <p>Enter your order ID and tracking code.</p>
@@ -288,8 +288,11 @@ async function refreshAuth(){
  if(user){
   document.querySelector('#welcome').innerHTML=`<b>Your Orders</b> · ${user.email}`;
   const {data,error}=await sb.from('orders').select('*').order('created_at',{ascending:false});
+  const isAdmin=user.email==='cyrowen@yahoo.com';
+  document.querySelector('#welcome').innerHTML=isAdmin?'<b>👑 Admin — All Orders</b> · '+user.email:document.querySelector('#welcome').innerHTML;
+  const statuses=['Pending confirmation','Confirmed — awaiting payment','Processing','Printing','Ready for pickup','Picked up','Completed','Cancelled'];
   document.querySelector('#my-orders').innerHTML=error?'<p>Could not load orders yet.</p>':
-   (data.length?data.map(o=>`<div style="border:1px solid #d5d9d9;border-radius:8px;padding:14px;margin:10px 0"><b>${o.status}</b><br>Order ${o.id} · ${o.item}<br>${o.color||''} · Quantity ${o.quantity}<br><b>$${Number(o.price||0).toFixed(2)}</b> · ${o.payment_status}</div>`).join(''):'<p>No orders linked to this account yet. New orders will appear here after YOwen 3D confirms them.</p>');
+   (data.length?data.map(o=>`<div style="border:1px solid #d5d9d9;border-radius:8px;padding:14px;margin:10px 0"><b>${o.status}</b><br>Order ${o.id} · ${o.item}<br>${o.customer_name||''}<br>${o.color||''} · Quantity ${o.quantity}<br><b>$${Number(o.price||0).toFixed(2)}</b> · ${o.payment_status}<br>Tracking: ${o.tracking_code||''}`+(isAdmin?`<br><select id="st-${o.id}">${statuses.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select> <select id="pay-${o.id}"><option ${o.payment_status==='Unpaid'?'selected':''}>Unpaid</option><option ${o.payment_status==='Paid'?'selected':''}>Paid</option></select> <button onclick="adminSave('${o.id}')" style="background:#ffd814;border:0;border-radius:16px;padding:8px 16px;cursor:pointer">Save</button> <span id="msg-${o.id}"></span>`:'')+`</div>`).join(''):'<p>No orders yet.</p>');
  }
 }
 document.querySelector('#signup-btn').addEventListener('click',async()=>{
@@ -308,8 +311,13 @@ document.querySelector('#signin-btn').addEventListener('click',async()=>{
  authStatus.textContent=error?error.message:'Signed in.';
  refreshAuth();
 });
+document.querySelector('#change-password-btn').addEventListener('click',async()=>{const pw=document.querySelector('#new-password').value;const st=document.querySelector('#pw-status');if(pw.length<6){st.textContent='At least 6 characters.';return}const {error}=await sb.auth.updateUser({password:pw});st.textContent=error?error.message:'Password changed ✓';document.querySelector('#new-password').value='';});
 document.querySelector('#signout-btn').addEventListener('click',async()=>{await sb.auth.signOut();refreshAuth();});
 refreshAuth();
+async function adminSave(id){const status=document.getElementById('st-'+id).value;const payment_status=document.getElementById('pay-'+id).value;
+ const {error}=await sb.from('orders').update({status,payment_status,updated_at:new Date().toISOString()}).eq('id',id);
+ document.getElementById('msg-'+id).textContent=error?error.message:'Saved ✓';
+ if(!error)await sb.from('order_events').insert({order_id:id,status,note:'Admin update · '+payment_status});}
 </script>
 
 <script>
